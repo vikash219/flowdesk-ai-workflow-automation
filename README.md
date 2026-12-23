@@ -90,3 +90,7 @@ python tests/browser_smoke.py
 Webhook → n8n → OpenAI-backed evidence extraction → local inbox → human approval → n8n schedule → HubSpot test contact lookup/create/read-back. Follow-up messages are approved locally only, never delivered.
 
 Run `python -m unittest discover -s tests -v` for 24 local tests and `python live_smoke.py` on a configured local or VM deployment for live acceptance.
+
+## Reproducible local LLM pilot
+
+[Benchmark v2 — public data, model hash, runnable code, and actual results](benchmark_v2/README.md). 24 inference cases: LLM 50.00% accuracy vs 50.00% existing baseline. Experimental evidence only; existing benchmark results and application behavior are unchanged.

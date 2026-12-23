@@ -1,0 +1,98 @@
+[
+  {
+    "id": "sms:238",
+    "text_sha256": "ab62663887b3fbfeb7daf76fcd030b318a47a93bae2249c3e12aa31bd5eff832"
+  },
+  {
+    "id": "sms:704",
+    "text_sha256": "4ded79eb456f0c25a5b00c90bd1adb96889a1597dd2253d6283f2682f5c0f58e"
+  },
+  {
+    "id": "sms:1185",
+    "text_sha256": "7cf317b0cb428ba43e4c3876a9656c33c998b9da74ca1e5f3b8c7982bdb840bc"
+  },
+  {
+    "id": "sms:1642",
+    "text_sha256": "88477288f3bdd2b43f6004e8355da1d57249084f55922965669246c38709789f"
+  },
+  {
+    "id": "sms:2105",
+    "text_sha256": "c2d67c7c1b18d768182904a4ee3981f19d019320399cb02a535a9fe46b268804"
+  },
+  {
+    "id": "sms:2563",
+    "text_sha256": "51b76b65054e3f07d57295180e0adab3545237ef57aa9ea9b1129a07f652aca3"
+  },
+  {
+    "id": "sms:3029",
+    "text_sha256": "4a3a978c556f8a231224be1ea0c45b27732b3fc2c5d1675ac4fae9027f3c0a0e"
+  },
+  {
+    "id": "sms:3483",
+    "text_sha256": "541e322b43152b59370a713b3499fc0808fdcea1fabb3b800c8b58225e7e7365"
+  },
+  {
+    "id": "sms:3944",
+    "text_sha256": "c505def1820beee7e731fa10b3e7b004da489532d16606908062407348aeb6bb"
+  },
+  {
+    "id": "sms:4422",
+    "text_sha256": "6c21045affcaee69be3e87239568e2e18a0348f925ef02616822d2bf03387588"
+  },
+  {
+    "id": "sms:4879",
+    "text_sha256": "c2c0d3a23813a16c907b6eafeeb7868a0d2b084c1e9c222cb18c6f4f44ad58f2"
+  },
+  {
+    "id": "sms:5343",
+    "text_sha256": "41d514b4acdafa7e4e19ce6da1fbabee42484f75ddbbe48d995d406cf152691d"
+  },
+  {
+    "id": "sms:189",
+    "text_sha256": "9b753a9470f93c6554421d35ddfbaa73479722a00955ff42f7421d31a8ac1157"
+  },
+  {
+    "id": "sms:649",
+    "text_sha256": "9cb50da338e5adab7991b1eeeaf4bf6c61bd1d4597a6c77f17f4e99194888a72"
+  },
+  {
+    "id": "sms:1023",
+    "text_sha256": "d56a66a9f56b3c639c46887eb596cc96b83d7c9aa09b21139141661d05996860"
+  },
+  {
+    "id": "sms:1508",
+    "text_sha256": "ee7f5be7dee122324f063aa0f7ee569d022cd39aa99ac8a3d04e3ae59ddf1c27"
+  },
+  {
+    "id": "sms:2004",
+    "text_sha256": "33849e09cf23d24eed9125697437050c4a0fa618530be83ac1731352db74e2c4"
+  },
+  {
+    "id": "sms:2481",
+    "text_sha256": "1587e00a958757a510cd5fa5e4d410e974a54c2f3a4b139df40644e34d9e24b4"
+  },
+  {
+    "id": "sms:2966",
+    "text_sha256": "e64c5c7448814ffa0420c9cfa7b639ba615b7c9ff58284f52ce634274fc83458"
+  },
+  {
+    "id": "sms:3484",
+    "text_sha256": "1c6f6cde9eab2dd75ef1a97f0a5c65aae01c6ac91341209e7c0a3d240eec1a66"
+  },
+  {
+    "id": "sms:3982",
+    "text_sha256": "02abbf9c353e8da0958921ae3834a6000972f1258b9772c43111e4b4bad250c9"
+  },
+  {
+    "id": "sms:4360",
+    "text_sha256": "e55815fc63a08f57b556fdb7ba7ab111049a10fa154dc32bc85b1cd711f80f88"
+  },
+  {
+    "id": "sms:4865",
+    "text_sha256": "41033a96353933ce1a145b8dcd1624473c91810cf8f654877fb55d69beaa2712"
+  },
+  {
+    "id": "sms:5297",
+    "text_sha256": "be1a22f94fa9b3105f1393b8db57e73ec17e55fab3b2a6d4375db1b3c7e6e783"
+  }
+]
