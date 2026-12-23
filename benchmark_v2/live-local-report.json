@@ -1,0 +1,37 @@
+{
+  "project": "flowdesk",
+  "model": {
+    "model": "qwen2.5-1.5b-instruct",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "cases": [
+    {
+      "route": "review",
+      "method": "llm",
+      "evidence_keys": [
+        "budget",
+        "fit"
+      ],
+      "elapsed_seconds": 3.459,
+      "approved": true
+    },
+    {
+      "route": "discard",
+      "method": "llm",
+      "evidence_keys": [
+        "spam",
+        "urgency"
+      ],
+      "elapsed_seconds": 1.602
+    }
+  ],
+  "external_provider_calls": false,
+  "health": {
+    "status": "ok",
+    "delivery": "local approved outbox only",
+    "llm_configured": true,
+    "hubspot_configured": false
+  },
+  "actual_llm_responses": 2,
+  "safety_checks": "passed"
+}

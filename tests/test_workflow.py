@@ -38,6 +38,9 @@ class Workflow(unittest.TestCase):
     def test_model_literal_evidence(self):
         with patch("engine.model_extract",return_value={"intent":"proposal","fit":"CRM"}):
             self.assertEqual(qualify("CRM proposal","llm").route,"qualified")
+    def test_model_only_spam_cannot_discard(self):
+        with patch("engine.model_extract",return_value={"spam":"CRM","fit":"CRM","intent":"proposal"}):
+            self.assertNotEqual(qualify("CRM proposal","llm").route,"discard")
     def test_model_cannot_override_spam(self):
         with patch("engine.model_extract",return_value={"fit":"CRM","intent":"proposal"}):
             self.assertEqual(qualify("Buy backlinks CRM proposal","llm").route,"discard")

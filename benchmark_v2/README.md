@@ -44,3 +44,26 @@ python verify_report.py flowdesk-report.json rerun/flowdesk-report.json
 The verifier recomputes saved row-level aggregates without inference; it does not independently validate gold annotations or the aggregate-only full-data rule benchmark. Compare row IDs, input hashes, predictions, and aggregates, not wall-clock timings. The benchmark pilot itself ran locally; the portable download path has not been independently rerun on a fresh clone in this environment. No inference is added to the application, no external service is called, and no model weights are committed. Preserve existing rules and approval boundaries.
 
 Next: evaluate a stronger model on a larger held-out set, include negative/adversarial examples and confidence intervals, establish task-specific acceptance criteria, and only then consider optional shadow-mode application integration.
+
+## Second model and full-split preparation (2026-12-23)
+
+The same 24 pilot inputs were independently run with the official Qwen2.5-1.5B-Instruct Q4_K_M weights (SHA256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`), llama-cpp-python 0.3.38, CPU, four threads, greedy decoding and the original prompt. Result: **accuracy 50.00%, macro F1 33.33%**. See [row-level results](flowdesk-qwen15-report.json). Both models' aggregates were verified; the source reconstruction script was executed from staged raw, pinned source artifacts and reproduced every original prepared input exactly. [Reconstruction evidence](flowdesk-reconstruction.json). This was not a fresh-clone dependency installation.
+
+The full eligible dataset was also prepared (sms-full.json: 5574; flowdesk.json: 5574). Full-split LLM inference **has not yet been run**. Do not market pilot accuracy as a full-dataset result. The scalable runner supports bounded disjoint chunks and the combiner verifies matching models and expected unique case count.
+
+To reproduce the second model pilot, follow earlier download/preparation instructions and substitute:
+```bash
+curl -fL 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf' -o inputs/model15.gguf
+python run_extended.py --model inputs/model15.gguf --threads 4 --output-dir rerun15 flowdesk
+python verify_models.py flowdesk-qwen15-report.json rerun15/flowdesk-report.json
+```
+
+For a full benchmark, use the same source flags as the earlier prepare command but with `prepare_extended.py --full --output full_inputs`. Run `python run_extended.py --model inputs/model15.gguf --threads 4 --data-dir full_inputs --all-qa --offset 0 --limit 100 --output-dir chunk000 flowdesk`, then repeat at offsets 100, 200, etc., each with a unique output directory. Set the final chunk limit to the remaining count. Combine the chunk files using `python combine_reports.py --expected N --output whole-report.json chunk*/flowdesk-report.json`, where N is the eligible case count (not corpus-document count). Verify using `python verify_models.py whole-report.json`. A long CPU run can take hours. Full-split chunk execution has not been independently completed yet.
+
+### Supervised proxy baseline (not an LLM)
+
+Training 4450 and held-out testing 1124 cases. Existing rule accuracy 85.85%; word/character TF-IDF + logistic regression accuracy 98.93%, macro F1 97.84%. normalized exact-text group holdout, seed=42. This classifier is an offline control only, not deployed to the app or a business outcome claim. Run with scikit-learn==1.8.0: `python classical_baseline.py flowdesk --source inputs/sms.txt --root .. --output supervised-rerun.json`. No raw input texts in output. [Report](supervised-report.json).
+
+### Real local application LLM smoke
+
+[Local end-to-end report](live-local-report.json): 2/2 model outputs accepted; approval, duplicate handling and safety checks passed. The original prompt triggered fallback on both cases. The revised extraction prompt filters ungrounded fields and prevents model-only spam discard. The qualified sample became review, showing incomplete intent extraction; this is not complete qualification accuracy. 25 local unit tests passed. HubSpot and n8n still require live configuration and runtime. Run `python live_local_acceptance.py --model inputs/model15.gguf --project flowdesk --root ..` from benchmark_v2 after installing both app and benchmark requirements. The tiny HTTP adapter binds only to loopback. Never expose it publicly. Synthetic smoke inputs, not field examples.

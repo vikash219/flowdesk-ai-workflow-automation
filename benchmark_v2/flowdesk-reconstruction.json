@@ -1,0 +1,20 @@
+{
+  "task": "flowdesk",
+  "source_blob_checks": "passed",
+  "samples": {
+    "sms-full.json": {
+      "count": 5574,
+      "identical_to_original_inputs": true,
+      "canonical_sha256": "eac52bd8889aa63ca091c27952702df4516602f25a3e44369a9771f81b229dae"
+    },
+    "flowdesk.json": {
+      "count": 24,
+      "identical_to_original_inputs": true,
+      "canonical_sha256": "416cc75d13b6adab89d7ed2eae2c0579d0fdcbbb7370989be274a2bd81df4a91"
+    }
+  },
+  "full_eligible_cases": {
+    "sms-full.json": 5574,
+    "flowdesk.json": 5574
+  }
+}
