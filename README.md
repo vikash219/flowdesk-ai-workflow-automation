@@ -1,6 +1,6 @@
 # FlowDesk | AI workflow automation
 
-**Integration-ready checkpoint — not live-deployed.** OpenAI extraction, n8n orchestration and HubSpot contact verification adapters are implemented. See [deployment and acceptance test](DEPLOYMENT.md). Local tests use mocked provider HTTP contracts; a real provider run requires credentials and VM access. The previous benchmark is the synthetic rules baseline.
+**Local-first checkpoint — no paid hosting or live-provider calls.** OpenAI extraction, n8n orchestration and HubSpot contact verification adapters are implemented. See [deployment and acceptance test](DEPLOYMENT.md). Local tests use mocked provider HTTP contracts; a real provider run requires credentials and a working n8n runtime. The previous benchmark is the synthetic rules baseline.
 
 
 A local-first, independent lead qualification and CRM workflow prototype. Inbound lead events enter a FastAPI service directly or through an importable n8n workflow. Evidence-based qualification, persistent review, state transitions, audit traces and an **approved-but-not-sent** outbox are implemented. No paid credentials, employer material or real customer data are required.
@@ -59,8 +59,8 @@ Set `LEAD_LLM_URL` to a trusted full OpenAI-compatible chat-completions endpoint
 
 ## Measured results
 
-Run `python -m unittest discover -s tests -v` and `python benchmark.py`.
-Development run: **13/13 API tests passed**, including concurrent duplicate requests, approval races, malformed payloads, spam exclusion, webhook token checks, LLM fallback (mocked), CSV export and frontend asset serving.
+Run `python -m unittest discover -s tests -v`, `python local_smoke.py` and `python benchmark.py`. The HTTP smoke starts a loopback-only server on port 8765, uses temporary SQLite storage and disables all external providers. It verifies asset serving, ingestion, deduplication, approval, rejection, audit trace, outbox and CSV export.
+Development run: **24/24 API and integration-contract tests passed**, including concurrent duplicate requests, approval races, malformed payloads, spam exclusion, webhook token checks, LLM fallback (mocked), CSV export and frontend asset serving.
 
 36 manually authored synthetic scenarios, labels assigned before execution. The rule engine scored **29/36 (80.56%) overall routing accuracy**, macro F1 **79.90%**, qualified precision/recall **80%/80%**, discard recall **90%**. See `benchmarks/cases.json` and `benchmarks/results.json` for every case and confusion matrix. These are not field data or an independent evaluation. Classification misses include paraphrases, negation and unfamiliar spam types; the scores are not calibrated probabilities. No tuning performed after inspecting these results.
 
@@ -89,4 +89,4 @@ python tests/browser_smoke.py
 
 Webhook → n8n → OpenAI-backed evidence extraction → local inbox → human approval → n8n schedule → HubSpot test contact lookup/create/read-back. Follow-up messages are approved locally only, never delivered.
 
-Run `python -m unittest discover -s tests -v` for 24 local tests and `python live_smoke.py` on the configured VM for live acceptance.
+Run `python -m unittest discover -s tests -v` for 24 local tests and `python live_smoke.py` on a configured local or VM deployment for live acceptance.
