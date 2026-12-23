@@ -1,0 +1,65 @@
+name: Full public-data LLM benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/full-benchmark.yml']
+permissions:
+  contents: read
+concurrency:
+  group: full-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - offset: 0
+            size: 1394
+          - offset: 1394
+            size: 1394
+          - offset: 2788
+            size: 1394
+          - offset: 4182
+            size: 1392
+    defaults:
+      run:
+        working-directory: benchmark_v2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install benchmark dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Fetch pinned public dataset and pinned model
+        run: |
+          mkdir -p inputs full_inputs output
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/veermshah/cs6350-sms-spam-dataset/9df7a1394fcff360bdbe94d1b530937ad7c3af7d/SMSSpamCollection' -o inputs/sms.txt
+          python prepare_extended.py flowdesk --source inputs/sms.txt --full --output full_inputs
+          curl -fsSL --retry 3 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf' -o inputs/model15.gguf
+          echo '6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  inputs/model15.gguf' | sha256sum -c -
+      - name: Run disjoint benchmark shard (no external app actions)
+        env:
+          OFFSET: ${{ matrix.offset }}
+          LIMIT: ${{ matrix.size }}
+        run: |
+          python -u run_extended.py --model inputs/model15.gguf --threads 4 --data-dir full_inputs --all-qa --offset "$OFFSET" --limit "$LIMIT" --output-dir output flowdesk
+          python verify_models.py output/flowdesk-report.json
+          python -c 'import json, os; d=json.load(open("output/flowdesk-report.json")); assert d["sample"]==int(os.environ["LIMIT"]); print(json.dumps({k:v for k,v in d.items() if k not in ("rows","prompt")}, indent=2))' >> "$GITHUB_STEP_SUMMARY"
+      - name: Emit compact verified row report (no artifact or cache storage)
+        run: |
+          python - <<'PY'
+          import base64, gzip, hashlib, json
+          raw=json.dumps(json.load(open('output/flowdesk-report.json')), separators=(',',':')).encode()
+          enc=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
+          print('BENCHMARK_REPORT_SHA256='+hashlib.sha256(raw).hexdigest())
+          for i in range(0,len(enc),2000): print('BENCHMARK_REPORT_PART='+enc[i:i+2000])
+          print('BENCHMARK_REPORT_END')
+          PY
