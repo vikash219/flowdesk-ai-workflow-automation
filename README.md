@@ -101,6 +101,28 @@ The [browser-only demo source](docs/index.html) contains fixed, synthetic scenar
 
 ### Second local model
 
-Qwen2.5-1.5B-Instruct: 24 matched public-data pilot cases, accuracy 50.00%, macro F1 33.33%. Source reconstruction verified; full-split inference remains pending. [Results and reproducibility instructions](benchmark_v2/README.md).
+Qwen2.5-1.5B-Instruct: 24 matched public-data pilot cases, accuracy 50.00%, macro F1 33.33%. Source reconstruction verified; a larger-scale shadow evaluation is reported below. [Results and reproducibility instructions](benchmark_v2/README.md).
 
 New offline supervised proxy benchmark: 1124 held-out cases, TF-IDF + logistic regression 98.93% accuracy, 97.84% macro F1. [Actual local LLM API smoke](benchmark_v2/live-local-report.json) accepted 2/2 outputs with approval safeguards; not an external integration test.
+
+## Verified larger-scale Qwen shadow benchmark (2026-12-23)
+
+The [GitHub Actions run](https://github.com/vikash219/flowdesk-ai-workflow-automation/actions/runs/51347590047) completed successfully. The 4 logs contained compressed report blocks; their uncompressed bytes matched the SHA-256 values printed by CI. The combined evaluation contains 5,574 distinct row IDs (no overlap between shards). Metrics were pooled across rows, not averaged across shard-level macro F1 values. The Qwen2.5-1.5B-Instruct model SHA-256 is `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`. This is a separate experimental shadow evaluation, not a change to the application default or a production certification.
+
+| Metric | Existing baseline | Qwen 1.5B |
+|---|---:|---:|
+| Accuracy | 86.92% | 20.56% |
+| Macro F1 | 48.84% | 20.25% |
+| ham recall (n=4,827) | 100.00% | 8.27% |
+| spam recall (n=747) | 2.41% | 100.00% |
+
+The UCI SMS Spam Collection is a spam/ham proxy, not representative of CRM lead qualification. The LLM mislabeled most legitimate messages; the old rule baseline recalls very few spam messages. The separately reported supervised held-out proxy benchmark remains distinct from both. No live n8n/OpenAI/HubSpot acceptance test was conducted.
+
+### Report integrity
+
+| GitHub job | Uncompressed report SHA-256 |
+|---|---|
+| [158634557392](https://github.com/vikash219/flowdesk-ai-workflow-automation/actions/runs/51347590047/job/158634557392) | `1efc4fecc75e787611cb0e832064dd22a48c269d39ba862ba8989442ae17edd9` |
+| [158634557751](https://github.com/vikash219/flowdesk-ai-workflow-automation/actions/runs/51347590047/job/158634557751) | `31c3fc201662c3d11e615d9a051cb4eb9d88004663408e45dbb29e21b2bc8acb` |
+| [158634557861](https://github.com/vikash219/flowdesk-ai-workflow-automation/actions/runs/51347590047/job/158634557861) | `8e276a9f97f1e83d1cae0d51dc895bcfde83223da462fd5f426eb3e4dfc6f1d6` |
+| [158634558087](https://github.com/vikash219/flowdesk-ai-workflow-automation/actions/runs/51347590047/job/158634558087) | `b50875efb7ac647319ed088bc4b5160cbbc5c28c401c401fba81c1260f4e130c` |
