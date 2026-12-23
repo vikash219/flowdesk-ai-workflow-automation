@@ -1,2 +1,92 @@
-# flowdesk-ai-workflow-automation
-AI-assisted lead qualification, human approval, n8n orchestration and CRM integration.
+# FlowDesk | AI workflow automation
+
+**Integration-ready checkpoint — not live-deployed.** OpenAI extraction, n8n orchestration and HubSpot contact verification adapters are implemented. See [deployment and acceptance test](DEPLOYMENT.md). Local tests use mocked provider HTTP contracts; a real provider run requires credentials and VM access. The previous benchmark is the synthetic rules baseline.
+
+
+A local-first, independent lead qualification and CRM workflow prototype. Inbound lead events enter a FastAPI service directly or through an importable n8n workflow. Evidence-based qualification, persistent review, state transitions, audit traces and an **approved-but-not-sent** outbox are implemented. No paid credentials, employer material or real customer data are required.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Inbound event] --> B[n8n webhook]
+    B --> C[FastAPI intake]
+    C --> D{Idempotency}
+    D -- unique --> E[Evidence extraction]
+    E --> F[Policy scoring]
+    F --> G[(SQLite lead CRM)]
+    G --> H[Human review dashboard]
+    H -- approve --> I[(Approved outbox)]
+    H -- reject --> J[Rejected]
+    D -- replay --> K[Existing lead]
+    I -. no external delivery .-> L[Future CRM/email connector]
+```
+
+The optional LLM extracts exact evidence excerpts through a configured OpenAI-compatible endpoint; output must contain only allowed keys and literal substrings from the input. This does **not** validate semantic entailment. The LLM cannot execute tools or approve a message. Default mode is deterministic.
+
+## Quick start (API and interactive UI)
+
+Python 3.12 recommended.
+```sh
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+uvicorn app:app --host 127.0.0.1 --port 8000
+```
+Open http://127.0.0.1:8000. Click **Load sample cases**, inspect a lead, edit its proposed follow-up, approve it to the outbox or reject it. Duplicate sample submissions are idempotent. CSV exports the lead queue. OpenAPI documentation at http://127.0.0.1:8000/docs.
+
+Sample payload:
+```sh
+curl -X POST http://127.0.0.1:8000/api/leads \
+  -H 'Content-Type: application/json' \
+  -d '{"external_id":"example-001","name":"Alex","email":"alex@example.com","message":"We need CRM workflow automation. Please send a proposal. Budget $6000."}'
+```
+
+## n8n integration (runtime validation still pending)
+
+Requires Docker Desktop or Docker Engine + Compose. Start both services:
+```sh
+docker compose up --build
+```
+Open http://127.0.0.1:5678, complete local setup, import `workflows/lead-intake.json`, and listen for a test event. Send the same JSON payload to the test webhook at http://127.0.0.1:5678/webhook-test/lead-intake. To use the production webhook URL, activate the workflow locally first. The HTTP Request node points to the container service `http://api:8000/api/leads`. It retries up to three attempts; unchanged event IDs prevent duplicate CRM writes. The demo workflow is intentionally inactive by default. Verify the imported node configurations in the n8n UI; Docker/n8n were not installed in the development environment, so this integration was not executed.
+
+The supplied Compose file pins a documented stable version at the time of development. Check for security updates before deployment. For local experimentation only; never expose these ports publicly.
+
+## Optional LLM
+
+Set `LEAD_LLM_URL` to a trusted full OpenAI-compatible chat-completions endpoint, `LEAD_LLM_MODEL` to your chosen model, and `LEAD_LLM_KEY` securely if required; then select LLM mode in intake. Only the inquiry message is sent (which may itself contain personal information). Do not submit sensitive or proprietary text without authorization. An unavailable or malformed model response falls back to rules. No live provider evaluation has been done. No keys are included.
+
+## Measured results
+
+Run `python -m unittest discover -s tests -v` and `python benchmark.py`.
+Development run: **13/13 API tests passed**, including concurrent duplicate requests, approval races, malformed payloads, spam exclusion, webhook token checks, LLM fallback (mocked), CSV export and frontend asset serving.
+
+36 manually authored synthetic scenarios, labels assigned before execution. The rule engine scored **29/36 (80.56%) overall routing accuracy**, macro F1 **79.90%**, qualified precision/recall **80%/80%**, discard recall **90%**. See `benchmarks/cases.json` and `benchmarks/results.json` for every case and confusion matrix. These are not field data or an independent evaluation. Classification misses include paraphrases, negation and unfamiliar spam types; the scores are not calibrated probabilities. No tuning performed after inspecting these results.
+
+The optional browser smoke script is included; Chromium launch failed because the sandbox's executable wrapper points to a missing browser binary. JS syntax and API-served assets verified; full browser rendering and interaction require a working Chromium install.
+```sh
+pip install playwright
+# Install Chromium independently; then set CHROMIUM to its executable.
+python tests/browser_smoke.py
+```
+
+## Production gaps and safety boundaries
+
+- This is **a local operational prototype**, not a production SaaS or real CRM deployment.
+- SQLite is a local CRM-style store, not a live Salesforce or HubSpot connection. No external email sends or CRM updates occur. Approved outbox entries are explicitly marked not sent.
+- API token optionally protects intake; dashboard and review endpoints assume a trusted local operator, not an authenticated multi-user deployment. Add authentication, authorization, TLS, secret management, consent/revocation and retention controls before internet exposure.
+- Real CRM integration should use a scoped service account and approved outbox dispatcher with idempotency keys. Add retry/dead-letter processing, audit actor identity, rate limits, monitoring and durable job orchestration before production.
+- External providers and n8n are optional and untested here. Docker compose and workflow JSON are provided for a follow-up integration run.
+- Replace synthetic benchmark with independently labeled, consented and anonymized customer inquiries; run a held-out rules vs. LLM comparison with precision/recall, error slices, cost and latency before making commercial performance claims.
+
+## References
+- n8n webhook: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
+- n8n HTTP request: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/
+- n8n Docker: https://docs.n8n.io/hosting/installation/docker/
+
+## Integration workflow
+
+Webhook → n8n → OpenAI-backed evidence extraction → local inbox → human approval → n8n schedule → HubSpot test contact lookup/create/read-back. Follow-up messages are approved locally only, never delivered.
+
+Run `python -m unittest discover -s tests -v` for 24 local tests and `python live_smoke.py` on the configured VM for live acceptance.

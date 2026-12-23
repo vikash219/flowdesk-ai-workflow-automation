@@ -1,0 +1,19 @@
+# Requires a DNS hostname pointing at the VM. Keep n8n bound to loopback.
+services:
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      FLOWDESK_DOMAIN: ${FLOWDESK_DOMAIN:?Set the FlowDesk public hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+volumes:
+  caddy_data:
+  caddy_config:

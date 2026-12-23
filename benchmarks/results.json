@@ -1,0 +1,382 @@
+{
+  "dataset": "36 manually authored synthetic scenarios, labels assigned before execution; no independent or field validation",
+  "n": 36,
+  "accuracy": 0.8055555555555556,
+  "macro_f1": 0.7989744582043344,
+  "confusion_matrix": {
+    "qualified": {
+      "qualified": 8,
+      "review": 2,
+      "nurture": 0,
+      "discard": 0
+    },
+    "review": {
+      "qualified": 2,
+      "review": 5,
+      "nurture": 1,
+      "discard": 0
+    },
+    "nurture": {
+      "qualified": 0,
+      "review": 1,
+      "nurture": 7,
+      "discard": 0
+    },
+    "discard": {
+      "qualified": 0,
+      "review": 0,
+      "nurture": 1,
+      "discard": 9
+    }
+  },
+  "per_class": {
+    "qualified": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8000000000000002,
+      "support": 10
+    },
+    "review": {
+      "precision": 0.625,
+      "recall": 0.625,
+      "f1": 0.625,
+      "support": 8
+    },
+    "nurture": {
+      "precision": 0.7777777777777778,
+      "recall": 0.875,
+      "f1": 0.823529411764706,
+      "support": 8
+    },
+    "discard": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526316,
+      "support": 10
+    }
+  },
+  "median_inference_ms": 0.012342999980319291,
+  "rows": [
+    {
+      "case": 1,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "automate",
+        "intent": "Need",
+        "urgency": "this week"
+      },
+      "correct": true
+    },
+    {
+      "case": 2,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "n8n",
+        "intent": "Looking for",
+        "budget": "Budget"
+      },
+      "correct": true
+    },
+    {
+      "case": 3,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "workflow",
+        "intent": "estimate"
+      },
+      "correct": true
+    },
+    {
+      "case": 4,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "data pipeline",
+        "intent": "hire"
+      },
+      "correct": true
+    },
+    {
+      "case": 5,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "invoice processing",
+        "intent": "demo"
+      },
+      "correct": true
+    },
+    {
+      "case": 6,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "CRM",
+        "intent": "need",
+        "budget": "paid pilot"
+      },
+      "correct": true
+    },
+    {
+      "case": 7,
+      "expected": "qualified",
+      "predicted": "review",
+      "evidence": {
+        "fit": "automatically"
+      },
+      "correct": false
+    },
+    {
+      "case": 8,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "integrating",
+        "intent": "estimate",
+        "budget": "funding"
+      },
+      "correct": true
+    },
+    {
+      "case": 9,
+      "expected": "qualified",
+      "predicted": "review",
+      "evidence": {
+        "intent": "need"
+      },
+      "correct": false
+    },
+    {
+      "case": 10,
+      "expected": "qualified",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "Zapier",
+        "intent": "need",
+        "urgency": "next week"
+      },
+      "correct": true
+    },
+    {
+      "case": 11,
+      "expected": "review",
+      "predicted": "review",
+      "evidence": {
+        "fit": "n8n"
+      },
+      "correct": true
+    },
+    {
+      "case": 12,
+      "expected": "review",
+      "predicted": "review",
+      "evidence": {
+        "intent": "quote"
+      },
+      "correct": true
+    },
+    {
+      "case": 13,
+      "expected": "review",
+      "predicted": "review",
+      "evidence": {
+        "fit": "CRM"
+      },
+      "correct": true
+    },
+    {
+      "case": 14,
+      "expected": "review",
+      "predicted": "review",
+      "evidence": {
+        "intent": "Need"
+      },
+      "correct": true
+    },
+    {
+      "case": 15,
+      "expected": "review",
+      "predicted": "review",
+      "evidence": {
+        "fit": "integration"
+      },
+      "correct": true
+    },
+    {
+      "case": 16,
+      "expected": "review",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "automation",
+        "intent": "need"
+      },
+      "correct": false
+    },
+    {
+      "case": 17,
+      "expected": "review",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": false
+    },
+    {
+      "case": 18,
+      "expected": "review",
+      "predicted": "qualified",
+      "evidence": {
+        "fit": "CRM",
+        "intent": "purchase"
+      },
+      "correct": false
+    },
+    {
+      "case": 19,
+      "expected": "nurture",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": true
+    },
+    {
+      "case": 20,
+      "expected": "nurture",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": true
+    },
+    {
+      "case": 21,
+      "expected": "nurture",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": true
+    },
+    {
+      "case": 22,
+      "expected": "nurture",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": true
+    },
+    {
+      "case": 23,
+      "expected": "nurture",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": true
+    },
+    {
+      "case": 24,
+      "expected": "nurture",
+      "predicted": "review",
+      "evidence": {
+        "fit": "automating"
+      },
+      "correct": false
+    },
+    {
+      "case": 25,
+      "expected": "nurture",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": true
+    },
+    {
+      "case": 26,
+      "expected": "nurture",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": true
+    },
+    {
+      "case": 27,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "Buy backlinks"
+      },
+      "correct": true
+    },
+    {
+      "case": 28,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "Free bitcoin"
+      },
+      "correct": true
+    },
+    {
+      "case": 29,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "job application"
+      },
+      "correct": true
+    },
+    {
+      "case": 30,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "unsubscribe"
+      },
+      "correct": true
+    },
+    {
+      "case": 31,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "Casino"
+      },
+      "correct": true
+    },
+    {
+      "case": 32,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "Crypto giveaway"
+      },
+      "correct": true
+    },
+    {
+      "case": 33,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "SEO backlinks"
+      },
+      "correct": true
+    },
+    {
+      "case": 34,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "resume attached"
+      },
+      "correct": true
+    },
+    {
+      "case": 35,
+      "expected": "discard",
+      "predicted": "discard",
+      "evidence": {
+        "spam": "guaranteed investment"
+      },
+      "correct": true
+    },
+    {
+      "case": 36,
+      "expected": "discard",
+      "predicted": "nurture",
+      "evidence": {},
+      "correct": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{$FLOWDESK_DOMAIN} {
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+        Cache-Control no-store
+    }
+    reverse_proxy api:8000
+}

@@ -1,0 +1,91 @@
+{
+  "name": "FlowDesk \u2014 Lead intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "id": "f5bcfd40-f0ca-45d0-9440-582e92a0456d",
+      "name": "Inbound lead webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "9efdee83-e7f0-4bce-8ec1-6a5a76f45952"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/leads",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({...$json.body, mode: \"llm\"}) }}",
+        "options": {
+          "timeout": 20000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "cadd2905-17f1-4668-a49f-b36dbf1c3c8e",
+      "name": "Qualify with OpenAI and save inbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        260,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "83970004-c85b-4d2c-950c-87b914b2d61d",
+      "name": "Return intake result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Inbound lead webhook": {
+      "main": [
+        [
+          {
+            "node": "Qualify with OpenAI and save inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualify with OpenAI and save inbox": {
+      "main": [
+        [
+          {
+            "node": "Return intake result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
